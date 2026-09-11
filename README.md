@@ -38,10 +38,9 @@ server. Its initialization import must stay first in `src/main.ts`,
 `src/main.server.ts`, and `server.ts`. `provideLitSsr()` and
 `provideLitHydration()` handle server rendering and browser hydration.
 
-Version 0.1.0 of `ssr-angular` declares Angular 19/20 peer dependencies. The
-targeted npm overrides in `package.json` resolve its three Angular peers to
-Storyline's Angular 22 packages. This combination is covered by the SSR tests;
-remove the overrides when the library declares Angular 22 support upstream.
+Version 0.1.1 of `ssr-angular` supports Angular 19–22 directly. Storyline uses
+its Angular 22 peer dependencies without npm overrides. The combination is
+covered by the SSR tests.
 
 The server allows `storyline.press`, `www.storyline.press`, and localhost by
 default. For staging or other deployment domains, set `NG_ALLOWED_HOSTS` to a

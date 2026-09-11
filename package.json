@@ -24,6 +24,7 @@
     "@angular/service-worker": "^22.1.6",
     "@angular/ssr": "^22.1.8",
     "@apollo/client": "^4.2.3",
+    "@dav-apps/ssr-angular": "git+https://github.com/dav-apps/ssr-angular.git#v0.1.1",
     "@fortawesome/angular-fontawesome": "^5.1.0",
     "@fortawesome/fontawesome-svg-core": "^7.3.0",
     "@fortawesome/free-solid-svg-icons": "^6.4.2",
@@ -35,12 +36,11 @@
     "dav-ui-components": "git+https://github.com/dav-apps/dav-ui-components.git#v1.17.1",
     "express": "^4.18.2",
     "graphql": "^16",
+    "lit": "^3.3.3",
     "localforage": "^1.10.0",
     "rxjs": "~7.8.2",
     "tslib": "^2.3.0",
-    "zone.js": "~0.16.0",
-    "@dav-apps/ssr-angular": "git+https://github.com/dav-apps/ssr-angular.git#v0.1.0",
-    "lit": "^3.3.3"
+    "zone.js": "~0.16.0"
   },
   "devDependencies": {
     "@angular-devkit/build-angular": "^22.1.8",
@@ -60,13 +60,6 @@
   },
   "engines": {
     "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
-  },
-  "overrides": {
-    "@dav-apps/ssr-angular": {
-      "@angular/common": "$@angular/common",
-      "@angular/core": "$@angular/core",
-      "@angular/platform-server": "$@angular/platform-server"
-    }
   },
   "type": "module"
 }
