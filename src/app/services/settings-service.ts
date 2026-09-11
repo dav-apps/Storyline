@@ -1,4 +1,5 @@
-import { Injectable } from "@angular/core"
+import { Injectable, inject, PLATFORM_ID } from "@angular/core"
+import { isPlatformBrowser } from "@angular/common"
 import * as localforage from "localforage"
 import {
 	settingsThemeKey,
@@ -9,12 +10,14 @@ import {
 
 @Injectable()
 export class SettingsService {
+	private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID))
 	cache: {
 		[key: string]: any
 	} = {}
 
 	//#region Theme
 	async setTheme(value: string) {
+		if (!this.isBrowser) return
 		await localforage.setItem(settingsThemeKey, value)
 		this.cache[settingsThemeKey] = value
 	}
@@ -26,6 +29,7 @@ export class SettingsService {
 
 	//#region ActivateNotificationsCardClosed
 	async setActivateNotificationsCardClosed(value: boolean) {
+		if (!this.isBrowser) return
 		await localforage.setItem(
 			settingsActivateNotificationsCardClosedKey,
 			value
@@ -42,6 +46,7 @@ export class SettingsService {
 	//#endregion
 
 	private async getSetting<T>(key: string, defaultValue: T): Promise<T> {
+		if (!this.isBrowser) return defaultValue
 		let cachedValue = this.cache[key]
 		if (cachedValue != null) return cachedValue
 

@@ -1,4 +1,10 @@
-import { Component, ViewChild, Inject, PLATFORM_ID } from "@angular/core"
+import {
+	Component,
+	ViewChild,
+	Inject,
+	PLATFORM_ID,
+	ChangeDetectionStrategy
+} from "@angular/core"
 import { isPlatformBrowser } from "@angular/common"
 import { Router, ActivatedRoute } from "@angular/router"
 import { faBellOn } from "@fortawesome/pro-solid-svg-icons"
@@ -28,7 +34,9 @@ import { environment } from "src/environments/environment"
 
 @Component({
 	templateUrl: "./publisher-page.component.html",
-	styleUrl: "./publisher-page.component.scss"
+	changeDetection: ChangeDetectionStrategy.Eager,
+	styleUrl: "./publisher-page.component.scss",
+	standalone: false
 })
 export class PublisherPageComponent {
 	locale = this.localizationService.locale.publisherPage

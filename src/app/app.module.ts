@@ -1,7 +1,13 @@
-import { NgModule, CUSTOM_ELEMENTS_SCHEMA } from "@angular/core"
+import { provideLitHydration } from "@dav-apps/ssr-angular"
+import {
+	NgModule,
+	CUSTOM_ELEMENTS_SCHEMA,
+	provideZoneChangeDetection
+} from "@angular/core"
 import {
 	BrowserModule,
-	provideClientHydration
+	provideClientHydration,
+	withNoIncrementalHydration
 } from "@angular/platform-browser"
 import { ServiceWorkerModule } from "@angular/service-worker"
 import { FontAwesomeModule } from "@fortawesome/angular-fontawesome"
@@ -9,8 +15,7 @@ import { Environment } from "dav-js"
 import { environment } from "src/environments/environment"
 
 // Apollo
-import { HttpClientModule } from "@angular/common/http"
-import { ApolloModule } from "apollo-angular"
+import { provideHttpClient, withInterceptorsFromDi } from "@angular/common/http"
 
 // Local modules
 import { GraphQLModule } from "./graphql.module"
@@ -72,11 +77,11 @@ import { SettingsService } from "./services/settings-service"
 		ArticlePageComponent,
 		PublisherPageComponent
 	],
+	bootstrap: [AppComponent],
+	schemas: [CUSTOM_ELEMENTS_SCHEMA],
 	imports: [
 		BrowserModule,
 		FontAwesomeModule,
-		HttpClientModule,
-		ApolloModule,
 		GraphQLModule,
 		AppRoutingModule,
 		ServiceWorkerModule.register("sw.js", {
@@ -91,9 +96,10 @@ import { SettingsService } from "./services/settings-service"
 		DataService,
 		LocalizationService,
 		SettingsService,
-		provideClientHydration()
-	],
-	bootstrap: [AppComponent],
-	schemas: [CUSTOM_ELEMENTS_SCHEMA]
+		provideZoneChangeDetection(),
+		provideClientHydration(withNoIncrementalHydration()),
+		provideLitHydration(),
+		provideHttpClient(withInterceptorsFromDi())
+	]
 })
 export class AppModule {}

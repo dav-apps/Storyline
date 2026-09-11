@@ -1,4 +1,10 @@
-import { Component, ViewChild, Inject, PLATFORM_ID } from "@angular/core"
+import {
+	Component,
+	ViewChild,
+	Inject,
+	PLATFORM_ID,
+	ChangeDetectionStrategy
+} from "@angular/core"
 import { isPlatformBrowser, isPlatformServer } from "@angular/common"
 import { Router, ActivatedRoute, ParamMap } from "@angular/router"
 import { faBookmark as faBookmarkSolid } from "@fortawesome/pro-solid-svg-icons"
@@ -22,7 +28,9 @@ import { environment } from "src/environments/environment"
 
 @Component({
 	templateUrl: "./article-page.component.html",
-	styleUrl: "./article-page.component.scss"
+	changeDetection: ChangeDetectionStrategy.Eager,
+	styleUrl: "./article-page.component.scss",
+	standalone: false
 })
 export class ArticlePageComponent {
 	locale = this.localizationService.locale.articlePage
@@ -160,7 +168,9 @@ export class ArticlePageComponent {
 		})
 
 		// Try to find a bookmark table object for the article
-		const bookmarks = await GetAllTableObjects(environment.bookmarkTableId)
+		const bookmarks = isPlatformBrowser(this.platformId)
+			? await GetAllTableObjects(environment.bookmarkTableId)
+			: []
 		let i = bookmarks.findIndex(
 			b => b.GetPropertyValue(bookmarkTableArticleKey) == this.article.uuid
 		)

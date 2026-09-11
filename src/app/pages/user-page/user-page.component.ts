@@ -1,4 +1,4 @@
-import { Component, ViewChild } from "@angular/core"
+import { Component, ViewChild, ChangeDetectionStrategy } from "@angular/core"
 import {
 	faRotate as faRotateLight,
 	faBellRing as faBellRingLight,
@@ -16,7 +16,9 @@ import { environment } from "src/environments/environment"
 
 @Component({
 	templateUrl: "./user-page.component.html",
-	styleUrl: "./user-page.component.scss"
+	changeDetection: ChangeDetectionStrategy.Eager,
+	styleUrl: "./user-page.component.scss",
+	standalone: false
 })
 export class UserPageComponent {
 	locale = this.localizationService.locale.userPage

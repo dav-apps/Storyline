@@ -1,35 +1,35 @@
 <div class="container">
 	@if (publishers.length > 0) {
-	<div class="publishers-container">
-		<storyline-horizontal-publisher-list
-			#horizontalPublisherList
-			[headline]="locale.youFollow"
-			[publisherUuids]="publisherUuids"
-			[showSettingsButton]="true"
-			(settingsButtonClick)="showFeedSettingsDialog()"
-		></storyline-horizontal-publisher-list>
-	</div>
+		<div class="publishers-container">
+			<storyline-horizontal-publisher-list
+				#horizontalPublisherList
+				[headline]="locale.youFollow"
+				[publisherUuids]="publisherUuids"
+				[showSettingsButton]="true"
+				(settingsButtonClick)="showFeedSettingsDialog()"
+			></storyline-horizontal-publisher-list>
+		</div>
 	}
 
-	<dav-card
-		[headline]="locale.activateNotificationsCard.headline"
-		[subhead]="locale.activateNotificationsCard.subhead"
-		*ngIf="activateNotificationsCardVisible"
-	>
-		<div>
-			<dav-button size="small" (click)="activateNotifications()">
-				{{ actionsLocale.activate }}
-			</dav-button>
-
-			<dav-button
-				outline
-				size="small"
-				(click)="closeActivateNotificationsCard()"
-			>
-				{{ actionsLocale.close }}
-			</dav-button>
-		</div>
-	</dav-card>
+	@if (activateNotificationsCardVisible) {
+		<dav-card
+			[headline]="locale.activateNotificationsCard.headline"
+			[subhead]="locale.activateNotificationsCard.subhead"
+		>
+			<div>
+				<dav-button size="small" (click)="activateNotifications()">
+					{{ actionsLocale.activate }}
+				</dav-button>
+				<dav-button
+					outline
+					size="small"
+					(click)="closeActivateNotificationsCard()"
+				>
+					{{ actionsLocale.close }}
+				</dav-button>
+			</div>
+		</dav-card>
+	}
 
 	<storyline-article-list
 		[loadingMore]="articlesLoading"

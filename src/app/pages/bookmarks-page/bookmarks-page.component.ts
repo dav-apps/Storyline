@@ -1,4 +1,10 @@
-import { Component } from "@angular/core"
+import {
+	Component,
+	ChangeDetectionStrategy,
+	inject,
+	PLATFORM_ID
+} from "@angular/core"
+import { isPlatformBrowser } from "@angular/common"
 import { GetAllTableObjects } from "dav-js"
 import { ApiService } from "src/app/services/api-service"
 import { DataService } from "src/app/services/data-service"
@@ -9,9 +15,12 @@ import { environment } from "src/environments/environment"
 
 @Component({
 	templateUrl: "./bookmarks-page.component.html",
-	styleUrl: "./bookmarks-page.component.scss"
+	changeDetection: ChangeDetectionStrategy.Eager,
+	styleUrl: "./bookmarks-page.component.scss",
+	standalone: false
 })
 export class BookmarksPageComponent {
+	private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID))
 	locale = this.localizationService.locale.bookmarksPage
 	loading: boolean = true
 	articles: ArticleResource[] = []
@@ -25,6 +34,7 @@ export class BookmarksPageComponent {
 	}
 
 	async ngOnInit() {
+		if (!this.isBrowser) return
 		const tableObjects = await GetAllTableObjects(environment.bookmarkTableId)
 
 		for (let tableObject of tableObjects) {

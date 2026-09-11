@@ -5,7 +5,8 @@ import {
 	ViewChild,
 	ElementRef,
 	Inject,
-	PLATFORM_ID
+	PLATFORM_ID,
+	ChangeDetectionStrategy
 } from "@angular/core"
 import { isPlatformBrowser } from "@angular/common"
 import { Dialog } from "dav-ui-components"
@@ -13,7 +14,9 @@ import { LocalizationService } from "src/app/services/localization-service"
 
 @Component({
 	selector: "storyline-logout-dialog",
-	templateUrl: "./logout-dialog.component.html"
+	changeDetection: ChangeDetectionStrategy.Eager,
+	templateUrl: "./logout-dialog.component.html",
+	standalone: false
 })
 export class LogoutDialogComponent {
 	locale = this.localizationService.locale.dialogs.logoutDialog

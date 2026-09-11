@@ -1,4 +1,4 @@
-import { Component } from "@angular/core"
+import { Component, ChangeDetectionStrategy } from "@angular/core"
 import { ApiService } from "src/app/services/api-service"
 import { DataService } from "src/app/services/data-service"
 import { LocalizationService } from "src/app/services/localization-service"
@@ -7,7 +7,9 @@ import { ArticleResource } from "src/app/types"
 
 @Component({
 	templateUrl: "./discover-page.component.html",
-	styleUrl: "./discover-page.component.scss"
+	changeDetection: ChangeDetectionStrategy.Eager,
+	styleUrl: "./discover-page.component.scss",
+	standalone: false
 })
 export class DiscoverPageComponent {
 	locale = this.localizationService.locale.discoverPage
@@ -88,11 +90,7 @@ export class DiscoverPageComponent {
 			}
 		)
 
-		if (result != null) {
-			return result.data.listArticles.items
-		}
-
-		return []
+		return result?.data?.listArticles?.items ?? []
 	}
 
 	async loadMoreArticles() {

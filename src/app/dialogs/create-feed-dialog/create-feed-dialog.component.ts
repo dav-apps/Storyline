@@ -6,7 +6,8 @@ import {
 	ElementRef,
 	EventEmitter,
 	Inject,
-	PLATFORM_ID
+	PLATFORM_ID,
+	ChangeDetectionStrategy
 } from "@angular/core"
 import { isPlatformBrowser } from "@angular/common"
 import { Dialog } from "dav-ui-components"
@@ -14,7 +15,9 @@ import { LocalizationService } from "src/app/services/localization-service"
 
 @Component({
 	selector: "storyline-create-feed-dialog",
-	templateUrl: "./create-feed-dialog.component.html"
+	changeDetection: ChangeDetectionStrategy.Eager,
+	templateUrl: "./create-feed-dialog.component.html",
+	standalone: false
 })
 export class CreateFeedDialogComponent {
 	locale = this.localizationService.locale.dialogs.createFeedDialog

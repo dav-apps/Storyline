@@ -1,4 +1,4 @@
-import { Component } from "@angular/core"
+import { Component, ChangeDetectionStrategy } from "@angular/core"
 import { SwUpdate, VersionEvent } from "@angular/service-worker"
 import { faCheck } from "@fortawesome/pro-light-svg-icons"
 import { DropdownOption, DropdownOptionType } from "dav-ui-components"
@@ -14,7 +14,9 @@ import {
 
 @Component({
 	templateUrl: "./settings-page.component.html",
-	styleUrl: "./settings-page.component.scss"
+	changeDetection: ChangeDetectionStrategy.Eager,
+	styleUrl: "./settings-page.component.scss",
+	standalone: false
 })
 export class SettingsPageComponent {
 	locale = this.localizationService.locale.settingsPage

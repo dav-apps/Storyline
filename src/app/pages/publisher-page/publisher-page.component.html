@@ -1,52 +1,59 @@
 <div class="container">
 	@if (publisher != null) {
-	<div class="slide-up-in">
-		<div class="head-container">
-			<img [src]="publisher.logoUrl" width="72" height="72" />
-			<h1>{{ publisher.name }}</h1>
+		<div class="slide-up-in">
+			<div class="head-container">
+				<img [src]="publisher.logoUrl" width="72" height="72" />
+				<h1>{{ publisher.name }}</h1>
+			</div>
+
+			<div class="head-buttons-container">
+				<dav-button
+					[color]="followTableObject != null ? 'error' : 'primary'"
+					size="small"
+					(click)="followTableObject != null ? unfollow() : follow()"
+				>
+					<fa-icon
+						[icon]="faPlus"
+						[style.transform]="
+							followTableObject != null
+								? 'rotate(45deg)'
+								: 'rotate(0deg)'
+						"
+					></fa-icon>
+					{{
+						followTableObject != null
+							? actionsLocale.unfollow
+							: actionsLocale.follow
+					}}
+				</dav-button>
+
+				@if (followTableObject != null) {
+					<dav-icon-button
+						size="small"
+						(click)="
+							notificationTableObject != null
+								? deactivateNotifications()
+								: activateNotifications()
+						"
+					>
+						<fa-icon
+							[icon]="
+								notificationTableObject != null ? faBellOn : faBell
+							"
+						></fa-icon>
+					</dav-icon-button>
+				}
+
+				<dav-icon-button size="small" (click)="openWebsite()">
+					<fa-icon [icon]="faArrowUpRightFromSquare"></fa-icon>
+				</dav-icon-button>
+			</div>
+
+			<storyline-article-list
+				[loadingMore]="articlesLoading"
+				[articles]="articles"
+			></storyline-article-list>
 		</div>
-
-		<div class="head-buttons-container">
-			<dav-button
-				[color]="followTableObject != null ? 'error' : 'primary'"
-				size="small"
-				(click)="followTableObject != null ? unfollow() : follow()"
-			>
-				<fa-icon
-					[icon]="faPlus"
-					[style.transform]="
-						followTableObject != null ? 'rotate(45deg)' : 'rotate(0deg)'
-					"
-				></fa-icon>
-				{{
-					followTableObject != null
-						? actionsLocale.unfollow
-						: actionsLocale.follow
-				}}
-			</dav-button>
-
-			<dav-icon-button
-				size="small"
-				(click)="
-					notificationTableObject != null
-						? deactivateNotifications()
-						: activateNotifications()
-				"
-				*ngIf="followTableObject != null"
-			>
-				<fa-icon [icon]="notificationTableObject != null ? faBellOn : faBell"></fa-icon>
-			</dav-icon-button>
-
-			<dav-icon-button size="small" (click)="openWebsite()">
-				<fa-icon [icon]="faArrowUpRightFromSquare"></fa-icon>
-			</dav-icon-button>
-		</div>
-
-		<storyline-article-list
-			[loadingMore]="articlesLoading"
-			[articles]="articles"
-		></storyline-article-list>
-	</div>
 	}
 </div>
 

@@ -5,7 +5,8 @@ import {
 	Output,
 	EventEmitter,
 	Inject,
-	PLATFORM_ID
+	PLATFORM_ID,
+	ChangeDetectionStrategy
 } from "@angular/core"
 import { isPlatformBrowser } from "@angular/common"
 import { Dialog } from "dav-ui-components"
@@ -14,7 +15,9 @@ import { LocalizationService } from "src/app/services/localization-service"
 @Component({
 	selector: "storyline-login-prompt-dialog",
 	templateUrl: "./login-prompt-dialog.component.html",
-	styleUrl: "./login-prompt-dialog.component.scss"
+	changeDetection: ChangeDetectionStrategy.Eager,
+	styleUrl: "./login-prompt-dialog.component.scss",
+	standalone: false
 })
 export class LoginPromptDialogComponent {
 	locale = this.localizationService.locale.dialogs.loginPromptDialog

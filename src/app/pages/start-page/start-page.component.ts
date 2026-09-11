@@ -1,4 +1,11 @@
-import { Component, ViewChild } from "@angular/core"
+import {
+	Component,
+	ViewChild,
+	ChangeDetectionStrategy,
+	inject,
+	PLATFORM_ID
+} from "@angular/core"
+import { isPlatformBrowser } from "@angular/common"
 import {
 	Dav,
 	GetAllTableObjects,
@@ -26,9 +33,12 @@ import { environment } from "src/environments/environment"
 
 @Component({
 	templateUrl: "./start-page.component.html",
-	styleUrl: "./start-page.component.scss"
+	changeDetection: ChangeDetectionStrategy.Eager,
+	styleUrl: "./start-page.component.scss",
+	standalone: false
 })
 export class StartPageComponent {
+	private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID))
 	locale = this.localizationService.locale.startPage
 	actionsLocale = this.localizationService.locale.actions
 	articles: ArticleResource[] = []
@@ -70,6 +80,8 @@ export class StartPageComponent {
 		this.publishers = await this.loadPublishers()
 
 		this.dataService.loadingScreenVisible = false
+
+		if (!this.isBrowser) return
 
 		// Check if there are any Notification table objects
 		const notificationTableObjects = await GetAllTableObjects(
@@ -141,9 +153,9 @@ export class StartPageComponent {
 		this.articles = []
 
 		// Get all Follow table objects
-		this.followTableObjects = await GetAllTableObjects(
-			environment.followTableId
-		)
+		this.followTableObjects = this.isBrowser
+			? await GetAllTableObjects(environment.followTableId)
+			: []
 		this.publisherUuids = []
 		this.excludedFeeds = {}
 
@@ -219,7 +231,7 @@ export class StartPageComponent {
 			}
 		)
 
-		if (response.errors == null) {
+		if (response.error == null) {
 			return response.data.listArticles.items
 		}
 
@@ -268,7 +280,7 @@ export class StartPageComponent {
 				{ uuid, hasName: true }
 			)
 
-			if (response.errors == null && response.data.retrievePublisher) {
+			if (response.error == null && response.data.retrievePublisher) {
 				publishers.push(response.data.retrievePublisher)
 			}
 		}

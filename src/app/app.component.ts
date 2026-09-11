@@ -4,7 +4,8 @@ import {
 	ElementRef,
 	HostListener,
 	Inject,
-	PLATFORM_ID
+	PLATFORM_ID,
+	ChangeDetectionStrategy
 } from "@angular/core"
 import { isPlatformBrowser, isPlatformServer } from "@angular/common"
 import { Router, ActivatedRoute, NavigationStart } from "@angular/router"
@@ -49,7 +50,9 @@ import { environment } from "src/environments/environment"
 @Component({
 	selector: "app-root",
 	templateUrl: "./app.component.html",
-	styleUrl: "./app.component.scss"
+	changeDetection: ChangeDetectionStrategy.Eager,
+	styleUrl: "./app.component.scss",
+	standalone: false
 })
 export class AppComponent {
 	locale = this.localizationService.locale.misc
@@ -107,6 +110,8 @@ export class AppComponent {
 
 		// Check for access token in the url
 		this.activatedRoute.queryParams.subscribe(async params => {
+			if (isPlatformServer(this.platformId)) return
+
 			if (params["accessToken"]) {
 				// Log in with the access token
 				await this.dataService.dav.Login(params["accessToken"])

@@ -6,7 +6,8 @@ import {
 	Output,
 	EventEmitter,
 	Inject,
-	PLATFORM_ID
+	PLATFORM_ID,
+	ChangeDetectionStrategy
 } from "@angular/core"
 import { isPlatformBrowser } from "@angular/common"
 import { Dialog } from "dav-ui-components"
@@ -16,7 +17,9 @@ import { FeedResource, PublisherResource } from "src/app/types"
 @Component({
 	selector: "storyline-feed-settings-dialog",
 	templateUrl: "./feed-settings-dialog.component.html",
-	styleUrl: "./feed-settings-dialog.component.scss"
+	changeDetection: ChangeDetectionStrategy.Eager,
+	styleUrl: "./feed-settings-dialog.component.scss",
+	standalone: false
 })
 export class FeedSettingsDialogComponent {
 	locale = this.localizationService.locale.dialogs.feedSettingsDialog

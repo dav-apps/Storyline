@@ -1,5 +1,6 @@
+import { getGraphQLErrors } from "src/app/graphql-errors"
 import { Injectable } from "@angular/core"
-import { Apollo, ApolloBase, MutationResult, gql } from "apollo-angular"
+import { Apollo, ApolloBase, gql } from "apollo-angular"
 import { ErrorPolicy } from "@apollo/client/core"
 import { renewSession } from "dav-js"
 import { davApiClientName } from "src/app/constants"
@@ -25,7 +26,9 @@ export class DavApiService {
 		queryData: string,
 		variables: { plan: Plan; successUrl: string; cancelUrl: string }
 	): Promise<
-		MutationResult<{ createSubscriptionCheckoutSession: CheckoutSession }>
+		Apollo.MutateResult<{
+			createSubscriptionCheckoutSession: CheckoutSession
+		}>
 	> {
 		let result = await this.apollo
 			.mutate<{
@@ -52,9 +55,9 @@ export class DavApiService {
 			.toPromise()
 
 		if (
-			result.errors != null &&
-			result.errors.length > 0 &&
-			result.errors[0].extensions["code"] == ErrorCodes.sessionExpired
+			getGraphQLErrors(result.error).some(
+				error => error.extensions?.["code"] == ErrorCodes.sessionExpired
+			)
 		) {
 			// Renew the access token and run the query again
 			await renewSession()

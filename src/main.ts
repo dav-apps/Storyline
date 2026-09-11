@@ -1,3 +1,5 @@
+import "@dav-apps/ssr-angular/enable-lit-ssr.js"
+
 import { platformBrowserDynamic } from "@angular/platform-browser-dynamic"
 import { AppModule } from "./app/app.module"
 

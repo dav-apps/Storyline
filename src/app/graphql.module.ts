@@ -1,4 +1,4 @@
-import { APOLLO_NAMED_OPTIONS, ApolloModule } from "apollo-angular"
+import { APOLLO_NAMED_OPTIONS, Apollo } from "apollo-angular"
 import { HttpLink } from "apollo-angular/http"
 import { NgModule } from "@angular/core"
 import { InMemoryCache } from "@apollo/client/core"
@@ -24,8 +24,8 @@ export function createApollo(httpLink: HttpLink) {
 }
 
 @NgModule({
-	exports: [ApolloModule],
 	providers: [
+		Apollo,
 		{
 			provide: APOLLO_NAMED_OPTIONS,
 			useFactory: createApollo,

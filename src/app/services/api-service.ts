@@ -1,6 +1,7 @@
+import { getGraphQLErrors } from "src/app/graphql-errors"
 import { Injectable } from "@angular/core"
-import { Apollo, ApolloBase, MutationResult, gql } from "apollo-angular"
-import { ApolloQueryResult, ErrorPolicy } from "@apollo/client/core"
+import { Apollo, ApolloBase, gql } from "apollo-angular"
+import { ErrorPolicy } from "@apollo/client/core"
 import { renewSession } from "dav-js"
 import {
 	List,
@@ -34,7 +35,7 @@ export class ApiService {
 			url: string
 			logoUrl: string
 		}
-	): Promise<MutationResult<{ createPublisher: PublisherResource }>> {
+	): Promise<Apollo.MutateResult<{ createPublisher: PublisherResource }>> {
 		let result = await this.apollo
 			.mutate<{
 				createPublisher: PublisherResource
@@ -62,9 +63,9 @@ export class ApiService {
 			.toPromise()
 
 		if (
-			result.errors != null &&
-			result.errors.length > 0 &&
-			result.errors[0].extensions["code"] == ErrorCodes.sessionExpired
+			getGraphQLErrors(result.error).some(
+				error => error.extensions?.["code"] == ErrorCodes.sessionExpired
+			)
 		) {
 			// Renew the access token and run the query again
 			await renewSession()
@@ -84,7 +85,7 @@ export class ApiService {
 			url?: string
 			logo?: string
 		}
-	): Promise<MutationResult<{ updatePublisher: PublisherResource }>> {
+	): Promise<Apollo.MutateResult<{ updatePublisher: PublisherResource }>> {
 		let result = await this.apollo
 			.mutate<{
 				updatePublisher: PublisherResource
@@ -114,9 +115,9 @@ export class ApiService {
 			.toPromise()
 
 		if (
-			result.errors != null &&
-			result.errors.length > 0 &&
-			result.errors[0].extensions["code"] == ErrorCodes.sessionExpired
+			getGraphQLErrors(result.error).some(
+				error => error.extensions?.["code"] == ErrorCodes.sessionExpired
+			)
 		) {
 			// Renew the access token and run the query again
 			await renewSession()
@@ -135,7 +136,7 @@ export class ApiService {
 			limit?: number
 			offset?: number
 		}
-	): Promise<ApolloQueryResult<{ retrievePublisher: PublisherResource }>> {
+	): Promise<Apollo.QueryResult<{ retrievePublisher: PublisherResource }>> {
 		let hasNameParam = queryData.includes("$hasName")
 			? "$hasName: Boolean"
 			: ""
@@ -172,7 +173,7 @@ export class ApiService {
 			limit?: number
 			offset?: number
 		}
-	): Promise<ApolloQueryResult<{ listPublishers: List<PublisherResource> }>> {
+	): Promise<Apollo.QueryResult<{ listPublishers: List<PublisherResource> }>> {
 		return await this.apollo
 			.query<{
 				listPublishers: List<PublisherResource>
@@ -205,7 +206,7 @@ export class ApiService {
 	async createFeed(
 		queryData: string,
 		variables: { publisherUuid: string; url: string }
-	): Promise<MutationResult<{ createFeed: FeedResource }>> {
+	): Promise<Apollo.MutateResult<{ createFeed: FeedResource }>> {
 		let result = await this.apollo
 			.mutate<{ createFeed: FeedResource }>({
 				mutation: gql`
@@ -227,9 +228,9 @@ export class ApiService {
 			.toPromise()
 
 		if (
-			result.errors != null &&
-			result.errors.length > 0 &&
-			result.errors[0].extensions["code"] == ErrorCodes.sessionExpired
+			getGraphQLErrors(result.error).some(
+				error => error.extensions?.["code"] == ErrorCodes.sessionExpired
+			)
 		) {
 			// Renew the access token and run the query again
 			await renewSession()
@@ -248,7 +249,7 @@ export class ApiService {
 			limit?: number
 			offset?: number
 		}
-	): Promise<ApolloQueryResult<{ retrieveFeed: FeedResource }>> {
+	): Promise<Apollo.QueryResult<{ retrieveFeed: FeedResource }>> {
 		let excludeParam = queryData.includes("$exclude")
 			? "$exclude: String"
 			: ""
@@ -280,7 +281,7 @@ export class ApiService {
 	async retrieveArticle(
 		queryData: string,
 		variables: { uuid: string }
-	): Promise<ApolloQueryResult<{ retrieveArticle: ArticleResource }>> {
+	): Promise<Apollo.QueryResult<{ retrieveArticle: ArticleResource }>> {
 		return await this.apollo
 			.query<{
 				retrieveArticle: ArticleResource
@@ -308,7 +309,7 @@ export class ApiService {
 			offset?: number
 		}
 	): Promise<
-		ApolloQueryResult<{ listArticles: List<ArticleResource> }> | undefined
+		Apollo.QueryResult<{ listArticles: List<ArticleResource> }> | undefined
 	> {
 		return await this.apollo
 			.query<{

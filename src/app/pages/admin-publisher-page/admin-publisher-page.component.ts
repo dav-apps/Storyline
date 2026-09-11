@@ -1,4 +1,5 @@
-import { Component, ViewChild } from "@angular/core"
+import { getGraphQLErrors } from "src/app/graphql-errors"
+import { Component, ViewChild, ChangeDetectionStrategy } from "@angular/core"
 import { Router, ActivatedRoute } from "@angular/router"
 import { PublisherDialogComponent } from "src/app/dialogs/publisher-dialog/publisher-dialog.component"
 import { CreateFeedDialogComponent } from "src/app/dialogs/create-feed-dialog/create-feed-dialog.component"
@@ -10,7 +11,9 @@ import * as ErrorCodes from "src/app/errorCodes"
 
 @Component({
 	templateUrl: "./admin-publisher-page.component.html",
-	styleUrl: "./admin-publisher-page.component.scss"
+	changeDetection: ChangeDetectionStrategy.Eager,
+	styleUrl: "./admin-publisher-page.component.scss",
+	standalone: false
 })
 export class AdminPublisherPageComponent {
 	locale = this.localizationService.locale.adminPublisherPage
@@ -132,13 +135,16 @@ export class AdminPublisherPageComponent {
 
 		this.publisherDialogLoading = false
 
-		if (response.errors == null) {
+		if (response.error == null) {
 			let responseData = response.data.updatePublisher
 
 			this.publisher = responseData
 			this.publisherDialog.hide()
 		} else {
-			let errors = response.errors[0].extensions["errors"] as string[]
+			let errors =
+				(getGraphQLErrors(response.error)[0]?.extensions?.[
+					"errors"
+				] as string[]) ?? []
 
 			for (let errorCode of errors) {
 				switch (errorCode) {
@@ -208,13 +214,16 @@ export class AdminPublisherPageComponent {
 
 		this.createFeedDialogLoading = false
 
-		if (response.errors == null) {
+		if (response.error == null) {
 			let responseData = response.data.createFeed
 
 			this.feeds.push(responseData)
 			this.createFeedDialog.hide()
 		} else {
-			let errors = response.errors[0].extensions["errors"] as string[]
+			let errors =
+				(getGraphQLErrors(response.error)[0]?.extensions?.[
+					"errors"
+				] as string[]) ?? []
 
 			for (let errorCode of errors) {
 				switch (errorCode) {

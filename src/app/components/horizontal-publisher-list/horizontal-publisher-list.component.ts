@@ -1,4 +1,10 @@
-import { Component, EventEmitter, Input, Output } from "@angular/core"
+import {
+	Component,
+	EventEmitter,
+	Input,
+	Output,
+	ChangeDetectionStrategy
+} from "@angular/core"
 import { Router } from "@angular/router"
 import {
 	faArrowRight as faArrowRightLight,
@@ -11,7 +17,9 @@ import { PublisherResource } from "src/app/types"
 @Component({
 	selector: "storyline-horizontal-publisher-list",
 	templateUrl: "./horizontal-publisher-list.component.html",
-	styleUrl: "./horizontal-publisher-list.component.scss"
+	changeDetection: ChangeDetectionStrategy.Eager,
+	styleUrl: "./horizontal-publisher-list.component.scss",
+	standalone: false
 })
 export class HorizontalPublisherListComponent {
 	@Input() headline: string = ""
@@ -59,11 +67,11 @@ export class HorizontalPublisherListComponent {
 				limit: this.maxItems
 			}
 		)
-		let responseData = response.data.listPublishers
+		let responseData = response.data?.listPublishers
+		this.loading = false
 		if (responseData == null) return
 
 		this.publishers = responseData.items
-		this.loading = false
 	}
 
 	async loadPublishersFromUuids() {
@@ -79,7 +87,7 @@ export class HorizontalPublisherListComponent {
 				`,
 				{ uuid }
 			)
-			let responseData = response.data.retrievePublisher
+			let responseData = response.data?.retrievePublisher
 
 			if (responseData != null) {
 				this.publishers.push(responseData)

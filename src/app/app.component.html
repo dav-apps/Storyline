@@ -27,27 +27,28 @@
 
 	<div class="navbar-icon-buttons-container">
 		@if (dataService.bookmarksCount > 0) {
-		<dav-icon-button
-			[selected]="bookmarksButtonSelected"
-			(click)="navigateToPage('/bookmarks')"
-		>
-			@if (bookmarksButtonSelected) {
-			<fa-icon [icon]="faBookBookmarkSolid"></fa-icon>
-			} @else {
-			<fa-icon [icon]="faBookBookmarkRegular"></fa-icon>
-			}
-		</dav-icon-button>
-		} @if (dataService.userIsAdmin) {
-		<dav-icon-button
-			[selected]="adminButtonSelected"
-			(click)="navigateToPage('/admin')"
-		>
-			@if (adminButtonSelected) {
-			<fa-icon [icon]="faHammerSolid"></fa-icon>
-			} @else {
-			<fa-icon [icon]="faHammerRegular"></fa-icon>
-			}
-		</dav-icon-button>
+			<dav-icon-button
+				[selected]="bookmarksButtonSelected"
+				(click)="navigateToPage('/bookmarks')"
+			>
+				@if (bookmarksButtonSelected) {
+					<fa-icon [icon]="faBookBookmarkSolid"></fa-icon>
+				} @else {
+					<fa-icon [icon]="faBookBookmarkRegular"></fa-icon>
+				}
+			</dav-icon-button>
+		}
+		@if (dataService.userIsAdmin) {
+			<dav-icon-button
+				[selected]="adminButtonSelected"
+				(click)="navigateToPage('/admin')"
+			>
+				@if (adminButtonSelected) {
+					<fa-icon [icon]="faHammerSolid"></fa-icon>
+				} @else {
+					<fa-icon [icon]="faHammerRegular"></fa-icon>
+				}
+			</dav-icon-button>
 		}
 
 		<dav-icon-button
@@ -55,16 +56,16 @@
 			(click)="navigateToPage('/user')"
 		>
 			@if (!userButtonSelected && !dataService.dav.isLoggedIn) {
-			<fa-icon [icon]="faCircleUserRegular"></fa-icon>
+				<fa-icon [icon]="faCircleUserRegular"></fa-icon>
 			} @else if (userButtonSelected && !dataService.dav.isLoggedIn) {
-			<fa-icon [icon]="faCircleUserSolid"></fa-icon>
+				<fa-icon [icon]="faCircleUserSolid"></fa-icon>
 			} @else if (dataService.dav.isLoggedIn) {
-			<img
-				[src]="dataService.dav.user.ProfileImage"
-				class="profile-image"
-				width="28"
-				height="28"
-			/>
+				<img
+					[src]="dataService.dav.user.ProfileImage"
+					class="profile-image"
+					width="28"
+					height="28"
+				/>
 			}
 		</dav-icon-button>
 
@@ -73,9 +74,9 @@
 			(click)="navigateToPage('/settings')"
 		>
 			@if (settingsButtonSelected) {
-			<fa-icon [icon]="faGearSolid"></fa-icon>
+				<fa-icon [icon]="faGearSolid"></fa-icon>
 			} @else {
-			<fa-icon [icon]="faGearRegular"></fa-icon>
+				<fa-icon [icon]="faGearRegular"></fa-icon>
 			}
 		</dav-icon-button>
 	</div>
@@ -92,9 +93,9 @@
 			(click)="navigateToPage('/')"
 		>
 			@if (newsFeedTabActive) {
-			<fa-icon slot="icon" [icon]="faNewspaperSolid"></fa-icon>
+				<fa-icon slot="icon" [icon]="faNewspaperSolid"></fa-icon>
 			} @else {
-			<fa-icon slot="icon" [icon]="faNewspaperRegular"></fa-icon>
+				<fa-icon slot="icon" [icon]="faNewspaperRegular"></fa-icon>
 			}
 
 			<p slot="label">{{ locale.newsFeed }}</p>
@@ -105,9 +106,9 @@
 			(click)="navigateToPage('/discover')"
 		>
 			@if (discoverTabActive) {
-			<fa-icon slot="icon" [icon]="faSparklesSolid"></fa-icon>
+				<fa-icon slot="icon" [icon]="faSparklesSolid"></fa-icon>
 			} @else {
-			<fa-icon slot="icon" [icon]="faSparklesRegular"></fa-icon>
+				<fa-icon slot="icon" [icon]="faSparklesRegular"></fa-icon>
 			}
 
 			<p slot="label">{{ locale.discover }}</p>
@@ -115,6 +116,6 @@
 	</dav-navigation-bar>
 </div>
 
-<storyline-loading-screen
-	*ngIf="dataService.loadingScreenVisible"
-></storyline-loading-screen>
+@if (dataService.loadingScreenVisible) {
+	<storyline-loading-screen></storyline-loading-screen>
+}

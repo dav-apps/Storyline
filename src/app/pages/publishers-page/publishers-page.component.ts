@@ -1,4 +1,4 @@
-import { Component } from "@angular/core"
+import { Component, ChangeDetectionStrategy } from "@angular/core"
 import { ApiService } from "src/app/services/api-service"
 import { DataService } from "src/app/services/data-service"
 import { LocalizationService } from "src/app/services/localization-service"
@@ -6,7 +6,9 @@ import { PublisherResource } from "src/app/types"
 
 @Component({
 	templateUrl: "./publishers-page.component.html",
-	styleUrl: "./publishers-page.component.scss"
+	changeDetection: ChangeDetectionStrategy.Eager,
+	styleUrl: "./publishers-page.component.scss",
+	standalone: false
 })
 export class PublishersPageComponent {
 	locale = this.localizationService.locale.publishersPage
@@ -44,7 +46,7 @@ export class PublishersPageComponent {
 			}
 		)
 
-		if (response.errors == null) {
+		if (response.error == null) {
 			for (let publisher of response.data.listPublishers.items) {
 				this.publishers.push(publisher)
 			}

@@ -1,5 +1,5 @@
-import { Injectable, Inject, PLATFORM_ID } from "@angular/core"
-import { DOCUMENT, isPlatformBrowser, isPlatformServer } from "@angular/common"
+import { Injectable, Inject, PLATFORM_ID, DOCUMENT } from "@angular/core"
+import { isPlatformBrowser, isPlatformServer } from "@angular/common"
 import { Title, Meta } from "@angular/platform-browser"
 import { Dav, PromiseHolder } from "dav-js"
 import * as DavUIComponents from "dav-ui-components"

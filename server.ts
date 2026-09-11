@@ -1,5 +1,7 @@
+import "@dav-apps/ssr-angular/enable-lit-ssr.js"
+
 import { APP_BASE_HREF } from "@angular/common"
-import { CommonEngine } from "@angular/ssr"
+import { CommonEngine } from "@angular/ssr/node"
 import express from "express"
 import { fileURLToPath } from "node:url"
 import { dirname, join, resolve } from "node:path"
@@ -12,7 +14,15 @@ export function app(): express.Express {
 	const browserDistFolder = resolve(serverDistFolder, "../browser")
 	const indexHtml = join(serverDistFolder, "index.server.html")
 
-	const commonEngine = new CommonEngine()
+	const commonEngine = new CommonEngine({
+		allowedHosts: [
+			"storyline.press",
+			"www.storyline.press",
+			"localhost",
+			"127.0.0.1",
+			"[::1]"
+		]
+	})
 
 	server.set("view engine", "html")
 	server.set("views", browserDistFolder)

@@ -1,4 +1,5 @@
-import { Component, ViewChild } from "@angular/core"
+import { getGraphQLErrors } from "src/app/graphql-errors"
+import { Component, ViewChild, ChangeDetectionStrategy } from "@angular/core"
 import { Router } from "@angular/router"
 import { PublisherDialogComponent } from "src/app/dialogs/publisher-dialog/publisher-dialog.component"
 import { ApiService } from "src/app/services/api-service"
@@ -9,7 +10,9 @@ import * as ErrorCodes from "src/app/errorCodes"
 
 @Component({
 	templateUrl: "./admin-page.component.html",
-	styleUrl: "./admin-page.component.scss"
+	changeDetection: ChangeDetectionStrategy.Eager,
+	styleUrl: "./admin-page.component.scss",
+	standalone: false
 })
 export class AdminPageComponent {
 	locale = this.localizationService.locale.adminPage
@@ -96,13 +99,16 @@ export class AdminPageComponent {
 
 		this.publisherDialogLoading = false
 
-		if (response.errors == null) {
+		if (response.error == null) {
 			let responseData = response.data.createPublisher
 
 			this.publishers.push(responseData)
 			this.navigateToAdminPublisherPage(responseData)
 		} else {
-			let errors = response.errors[0].extensions["errors"] as string[]
+			let errors =
+				(getGraphQLErrors(response.error)[0]?.extensions?.[
+					"errors"
+				] as string[]) ?? []
 
 			for (let errorCode of errors) {
 				switch (errorCode) {
