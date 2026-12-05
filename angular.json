@@ -109,7 +109,8 @@
               "buildTarget": "storyline:build:production"
             },
             "development": {
-              "buildTarget": "storyline:build:development"
+              "buildTarget": "storyline:build:development",
+              "prebundle": false
             }
           },
           "defaultConfiguration": "development"
