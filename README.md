@@ -42,8 +42,8 @@ Version 0.1.1 of `ssr-angular` supports Angular 19–22 directly. Storyline uses
 its Angular 22 peer dependencies without npm overrides. The combination is
 covered by the SSR tests.
 
-The server allows `storyline.press`, `www.storyline.press`, and localhost by
-default. For staging or other deployment domains, set `NG_ALLOWED_HOSTS` to a
+The server allows `storyline.press`, `www.storyline.press`, `staging.storyline.press`,
+and localhost by default. For other deployment domains, set `NG_ALLOWED_HOSTS` to a
 comma-separated list of all allowed hostnames. This replaces the default list.
 
 We are currently not accepting any contributions, but if you have any feature requests or ideas for how to improve the app, you can always create an issue.

@@ -18,6 +18,7 @@ export function app(): express.Express {
 		allowedHosts: [
 			"storyline.press",
 			"www.storyline.press",
+			"staging.storyline.press",
 			"localhost",
 			"127.0.0.1",
 			"[::1]"
