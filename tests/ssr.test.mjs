@@ -54,6 +54,14 @@ function assertLitMarkup(html) {
 	assert.match(html, /"__nghData__"/)
 }
 
+test("GET /health returns uncached JSON", async () => {
+	const response = await fetch(`${origin}/health`)
+	assert.equal(response.status, 200, serverLog)
+	assert.equal(response.headers.get("cache-control"), "no-store")
+	assert.match(response.headers.get("content-type"), /^application\/json\b/)
+	assert.deepEqual(await response.json(), { status: "ok" })
+})
+
 test("prerendered settings contain Lit shadow DOM and hydration data", async () => {
 	assertLitMarkup(
 		await readFile("dist/storyline/browser/settings/index.html", "utf8")

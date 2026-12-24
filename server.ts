@@ -28,8 +28,12 @@ export function app(): express.Express {
 	server.set("view engine", "html")
 	server.set("views", browserDistFolder)
 
-	// Example Express Rest API endpoints
-	// server.get('/api/**', (req, res) => { });
+	// Handle health checks before the catch-all routes to skip Angular rendering.
+	server.get("/health", (_req, res) => {
+		res.set("Cache-Control", "no-store")
+		res.status(200).json({ status: "ok" })
+	})
+
 	// Serve static files from /browser
 	server.get(
 		"*.*",
