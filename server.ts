@@ -19,6 +19,7 @@ export function app(): express.Express {
 			"storyline.press",
 			"www.storyline.press",
 			"staging.storyline.press",
+			"storyline-staging.164.37.119.126.sslip.io",
 			"localhost",
 			"127.0.0.1",
 			"[::1]"

@@ -43,6 +43,7 @@ its Angular 22 peer dependencies without npm overrides. The combination is
 covered by the SSR tests.
 
 The server allows `storyline.press`, `www.storyline.press`, `staging.storyline.press`,
+`storyline-staging.164.37.119.126.sslip.io`,
 and localhost by default. For other deployment domains, set `NG_ALLOWED_HOSTS` to a
 comma-separated list of all allowed hostnames. This replaces the default list.
 
